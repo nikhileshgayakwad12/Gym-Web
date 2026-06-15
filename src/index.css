@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #030303;
+    color: #ffffff;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030303;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #39FF14 0%, #FF5F1F 100%);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FF5F1F 0%, #39FF14 100%);
+}
+
+/* Custom CSS Keyframe Animations */
+@keyframes lightSweep {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  50% { transform: translateX(100%) skewX(-15deg); }
+  100% { transform: translateX(100%) skewX(-15deg); }
+}
+
+@keyframes slowOrbit {
+  0% { transform: rotate(0deg) translateY(0px) scale(1); }
+  50% { transform: rotate(180deg) translateY(-20px) scale(1.15); }
+  100% { transform: rotate(360deg) translateY(0px) scale(1); }
+}
+
+@keyframes cardGlowPulse {
+  0%, 100% { border-color: rgba(255, 255, 255, 0.08); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); }
+  50% { border-color: rgba(57, 255, 20, 0.2); box-shadow: 0 8px 32px 0 rgba(57, 255, 20, 0.05); }
+}
+
+/* Premium Utility Classes */
+@layer utilities {
+  .bg-glass {
+    background: rgba(12, 12, 14, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .bg-glass:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(20, 20, 25, 0.7);
+  }
+
+  .bg-glass-heavy {
+    background: rgba(8, 8, 10, 0.85);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .text-glow-green {
+    text-shadow: 0 0 15px rgba(57, 255, 20, 0.45);
+  }
+
+  .text-glow-orange {
+    text-shadow: 0 0 15px rgba(255, 95, 31, 0.45);
+  }
+
+  .ambient-glow-green {
+    background: radial-gradient(circle at 30% 30%, rgba(57, 255, 20, 0.12) 0%, rgba(57, 255, 20, 0) 65%);
+    animation: slowOrbit 25s infinite ease-in-out;
+  }
+
+  .ambient-glow-orange {
+    background: radial-gradient(circle at 70% 70%, rgba(255, 95, 31, 0.1) 0%, rgba(255, 95, 31, 0) 65%);
+    animation: slowOrbit 30s infinite ease-in-out alternate;
+  }
+
+  /* Sweeping Light Effect for CTA Buttons */
+  .btn-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-sweep::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.35) 50%,
+      transparent
+    );
+    transform: translateX(-100%) skewX(-15deg);
+    transition: none;
+  }
+
+  .btn-sweep:hover::before {
+    animation: lightSweep 1.5s infinite ease-in-out;
+  }
+
+  /* Luxury Card Glow Transition */
+  .card-premium-glow {
+    animation: cardGlowPulse 6s infinite ease-in-out;
+  }
+}
+
+/* Reveal Observer Base Classes */
+.reveal-element {
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-element.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.reveal-element.delay-100 { transition-delay: 0.1s; }
+.reveal-element.delay-200 { transition-delay: 0.2s; }
+.reveal-element.delay-300 { transition-delay: 0.3s; }
+.reveal-element.delay-400 { transition-delay: 0.4s; }
+.reveal-element.delay-500 { transition-delay: 0.5s; }
+
+/* Custom Text Gradient Selection */
+.text-gradient-neon {
+  background: linear-gradient(135deg, #39FF14 0%, #FF5F1F 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
